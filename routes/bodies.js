@@ -115,16 +115,16 @@ router.post("/", async (req, res) => {
 
 
 // Route pour effacer toute la base de données
-router.delete("/reset", async (req, res) => {
-    try {
-        // Supprimer tous les documents de la collection "bodies"
-        await Body.deleteMany({});
-        return res.json({ result: true, message: "Database reset successful" });
-    } catch (error) {
-        console.error('Error:', error);
-        res.status(500).json({ result: false, error: error.message });
-    }
-});
+// router.delete("/reset", async (req, res) => {
+//     try {
+//         // Supprimer tous les documents de la collection "bodies"
+//         await Body.deleteMany({});
+//         return res.json({ result: true, message: "Database reset successful" });
+//     } catch (error) {
+//         console.error('Error:', error);
+//         res.status(500).json({ result: false, error: error.message });
+//     }
+// });
 
 
 module.exports = router;
