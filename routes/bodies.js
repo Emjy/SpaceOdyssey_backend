@@ -89,30 +89,8 @@ router.get("/moons/:name", async (req, res) => {
 
 
 
-// Route pour récupérer et insérer les données dans la base de données // a n'utiliser qu'une fois
-router.post("/", async (req, res) => {
-    try {
-        const response = await fetch(`https://api.le-systeme-solaire.net/rest/bodies`);
-        if (!response.ok) {
-            throw new Error('Failed to fetch data');
-        }
-
-        const data = await response.json();
-
-        // Itérer sur les données récupérées et insérer chaque corps dans la base de données
-        for (const bodyData of data.bodies) {
-            const newBody = new Body(bodyData);
-            await newBody.save();
-        }
-
-        res.json({ result: true, message: 'Data inserted successfully' });
-    } catch (error) {
-        console.error('Error inserting data:', error);
-        res.status(500).json({ result: false, error: error.message });
-    }
-});
-
-
+// L'import du catalogue n'est plus une route : n'importe qui pouvait le déclencher et créer des doublons.
+// Utiliser `npm run import:bodies` (scripts/import-bodies.js).
 
 // Route pour effacer toute la base de données
 // router.delete("/reset", async (req, res) => {
