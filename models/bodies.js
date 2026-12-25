@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const bodiesSchema = mongoose.Schema({
 
-    id: String,
+    id: { type: String, index: true }, // clé de toutes les recherches
     name: String,
     englishName: String,
     isPlanet: Boolean,
